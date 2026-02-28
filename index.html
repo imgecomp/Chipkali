@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Main Character Hub 👑</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --accent: #f43f5e;
+            --gold: #fbbf24;
+            --electric: #22d3ee;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        /* --- Header Styling --- */
+        .hero {
+            padding: 60px 20px;
+            background: linear-gradient(180deg, rgba(244, 63, 94, 0.2) 0%, transparent 100%);
+        }
+
+        h1 {
+            font-family: 'Bungee', cursive;
+            font-size: 3.5rem;
+            color: var(--gold);
+            text-shadow: 4px 4px var(--accent);
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        /* --- The Main Motivation Button --- */
+        .power-container {
+            margin: 40px auto;
+            position: relative;
+            display: inline-block;
+        }
+
+        .main-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 25px 50px;
+            font-family: 'Bungee', cursive;
+            font-size: 1.8rem;
+            border-radius: 100px;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(244, 63, 94, 0.6);
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+        }
+
+        .main-btn:active {
+            transform: scale(0.9);
+            box-shadow: 0 0 10px rgba(244, 63, 94, 0.8);
+        }
+
+        #quote-display {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--electric);
+            margin-top: 30px;
+            min-height: 80px;
+            padding: 0 20px;
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+        }
+
+        /* --- Dream Bubble Section --- */
+        .dream-input-section {
+            margin-top: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        input {
+            padding: 15px 25px;
+            border-radius: 30px;
+            border: 2px solid var(--electric);
+            background: transparent;
+            color: white;
+            font-size: 1.1rem;
+            width: 250px;
+            outline: none;
+        }
+
+        .dream-bubble {
+            position: absolute;
+            background: rgba(34, 211, 238, 0.2);
+            border: 1px solid var(--electric);
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            pointer-events: none;
+            animation: floatUp 6s linear forwards;
+            white-space: nowrap;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-500px) scale(1.5); opacity: 0; }
+        }
+
+        .instruction {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>YOU ARE UNSTOPPABLE</h1>
+        <p style="font-size: 1.2rem; opacity: 0.8;">The world is waiting for your next big move, Sis!</p>
+    </section>
+
+    <div class="power-container">
+        <button class="main-btn" onclick="triggerMagic()">PUSH FOR POWER! ⚡</button>
+        <div id="quote-display">Tap the button to start the vibe!</div>
+    </div>
+
+    <div class="dream-input-section">
+        <h2>🌈 Your Future Vision</h2>
+        <p>Type a goal or a dream and watch it float into the universe!</p>
+        <input type="text" id="dreamInput" placeholder="I will travel to..." onkeypress="handleDream(event)">
+        <p class="instruction">Press 'Enter' to release the dream</p>
+    </div>
+
+    <div id="bubble-container"></div>
+
+    <script>
+        const quotes = [
+            "Tum kuch bhi kr sakte ho you are awesome ! 🚀",
+            "Bus hamesh happy raho or life ko ennoy karo . 👑",
+            "Gannu is always with you and guides you to the right path. 🔥",
+            "me and khushi tumhare saath hamesha hai lets go chipkali ❤️",
+            "Ayumshi ek badi si smile..thodi or badi...bs or thodi badi ye hui na baat 🎉🥳! 🌈"
+        ];
+
+        // 1. Confetti + Quote Logic
+        function triggerMagic() {
+            // Confetti Cannon
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#f43f5e', '#fbbf24', '#22d3ee', '#ffffff']
+            });
+
+            // Quote Generator
+            const display = document.getElementById('quote-display');
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            display.innerText = randomQuote;
+
+            // Flash effect
+            document.body.style.backgroundColor = "#1e293b";
+            setTimeout(() => {
+                document.body.style.backgroundColor = "#0f172a";
+            }, 100);
+        }
+
+        // 2. Dream Bubble Logic
+        function handleDream(event) {
+            if (event.key === "Enter") {
+                const input = document.getElementById('dreamInput');
+                if (input.value.trim() !== "") {
+                    createBubble(input.value);
+                    input.value = "";
+                }
+            }
+        }
+
+        function createBubble(text) {
+            const container = document.getElementById('bubble-container');
+            const bubble = document.createElement('div');
+            bubble.className = 'dream-bubble';
+            
+            // Random horizontal position
+            const xPos = Math.random() * (window.innerWidth - 100);
+            bubble.style.left = xPos + 'px';
+            bubble.style.bottom = '100px';
+            bubble.innerText = "✨ " + text;
+            
+            container.appendChild(bubble);
+            
+            // Extra confetti for the dream!
+            confetti({
+                particleCount: 20,
+                spread: 30,
+                origin: { x: (xPos / window.innerWidth), y: 0.8 }
+            });
+
+            // Remove bubble after animation
+            setTimeout(() => {
+                bubble.remove();
+            }, 6000);
+        }
+
+        // Auto-start a little confetti on load
+        window.onload = () => {
+            setTimeout(() => {
+                confetti({
+                    particleCount: 50,
+                    startVelocity: 30,
+                    spread: 360,
+                    origin: { x: 0.5, y: 0.5 }
+                });
+            }, 500);
+        };
+    </script>
+</body>
+</html>
